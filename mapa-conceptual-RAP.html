@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Conceptual RAP — Derecho Aéreo PPL</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg2: #111520;
+    --bg3: #171d2c;
+    --surface: #1c2333;
+    --surface2: #232c40;
+    --border: #2a3450;
+    --accent: #e8b84b;
+    --accent2: #4bc8e8;
+    --accent3: #e84b6a;
+    --accent4: #4be88a;
+    --accent5: #9b6fe8;
+    --text: #dde4f0;
+    --text-dim: #8a97b5;
+    --text-faint: #4a5570;
+    --glow: rgba(232,184,75,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0b0e14 0%, #131a28 50%, #0d1219 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 2.5rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  header::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(232,184,75,0.02) 60px, rgba(232,184,75,0.02) 61px);
+    pointer-events:none;
+  }
+  .header-inner { display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+  .header-badge {
+    background: var(--accent);
+    color: #0b0e14;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 0.02em;
+    color: var(--text);
+    line-height: 1;
+  }
+  h1 span { color: var(--accent); }
+  .header-sub {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+    margin-left: auto;
+  }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.45rem 1rem;
+    min-width: 220px;
+  }
+  .search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    width: 100%;
+  }
+  .search-bar input::placeholder { color: var(--text-faint); }
+  .search-icon { color: var(--text-faint); font-size: 0.9rem; }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 80px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .sidebar-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 0 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    text-decoration: none;
+  }
+  .nav-item:hover { background: var(--bg3); color: var(--text); border-left-color: var(--border); }
+  .nav-item.active { background: var(--bg3); color: var(--accent); border-left-color: var(--accent); }
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .nav-sep {
+    height: 1px;
+    background: var(--border);
+    margin: 0.75rem 1.25rem;
+  }
+  .nav-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 0.5rem 1.25rem 0.25rem;
+  }
+
+  /* MAIN */
+  main {
+    padding: 2rem 2.5rem;
+    overflow-y: auto;
+  }
+
+  /* SECTION BLOCKS */
+  .section-block {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 100px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .section-block.visible { opacity: 1; transform: translateY(0); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-number {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 1;
+    opacity: 0.15;
+    color: var(--accent);
+    min-width: 3rem;
+  }
+  .section-info h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .section-info p {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-top: 0.2rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .section-tag {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid;
+    text-transform: uppercase;
+  }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1rem;
+  }
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  /* CONCEPT CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-accent, var(--accent));
+  }
+  .card:hover {
+    background: var(--surface2);
+    border-color: var(--card-accent, var(--accent));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--accent));
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+  .card p {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .card .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+  .pill {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 0.18rem 0.55rem;
+    font-size: 0.68rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .pill.highlight { border-color: var(--card-accent, var(--accent)); color: var(--card-accent, var(--accent)); }
+
+  /* EXPANDABLE CARD */
+  .card-expand .expand-body {
+    display: none;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  .card-expand.open .expand-body { display: block; }
+  .card-expand .expand-toggle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--card-accent, var(--accent));
+    cursor: pointer;
+    margin-top: 0.6rem;
+    display: inline-block;
+    letter-spacing: 0.1em;
+  }
+  .expand-body ul { list-style: none; }
+  .expand-body ul li {
+    padding: 0.3rem 0;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--bg3);
+    display: flex;
+    gap: 0.5rem;
+  }
+  .expand-body ul li:last-child { border-bottom: none; }
+  .expand-body ul li::before { content: '→'; color: var(--card-accent, var(--accent)); flex-shrink: 0; }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .flow-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    text-align: center;
+    min-width: 120px;
+    position: relative;
+  }
+  .flow-node strong {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .flow-node span { color: var(--text-dim); font-size: 0.7rem; }
+  .flow-arrow {
+    color: var(--text-faint);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    flex-shrink: 0;
+  }
+  .flow-node.accent { border-color: var(--accent); background: rgba(232,184,75,0.08); }
+  .flow-node.accent2 { border-color: var(--accent2); background: rgba(75,200,232,0.08); }
+  .flow-node.accent3 { border-color: var(--accent4); background: rgba(75,232,138,0.08); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin: 0.5rem 0;
+  }
+  .data-table th {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-align: left;
+  }
+  .data-table td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    color: var(--text);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .data-table tr:hover td { background: var(--surface2); }
+  .td-accent { color: var(--accent); font-weight: 600; font-family: 'Space Mono', monospace; font-size: 0.75rem; }
+  .td-accent2 { color: var(--accent2); font-weight: 600; }
+  .td-accent3 { color: var(--accent3); font-weight: 600; }
+  .td-accent4 { color: var(--accent4); font-weight: 600; }
+
+  /* ALERT BOX */
+  .alert {
+    border: 1px solid;
+    padding: 0.85rem 1.1rem;
+    margin: 0.75rem 0;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    line-height: 1.55;
+  }
+  .alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .alert.warn { border-color: var(--accent); background: rgba(232,184,75,0.07); }
+  .alert.info { border-color: var(--accent2); background: rgba(75,200,232,0.07); }
+  .alert.danger { border-color: var(--accent3); background: rgba(232,75,106,0.07); }
+  .alert.ok { border-color: var(--accent4); background: rgba(75,232,138,0.07); }
+  .alert strong { font-weight: 600; display: block; margin-bottom: 0.2rem; }
+
+  /* RIGHT OF WAY VISUAL */
+  .row-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin: 0.5rem 0;
+  }
+  .row-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 1rem;
+  }
+  .row-card-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+  }
+  .row-card p { font-size: 0.78rem; color: var(--text-dim); line-height: 1.55; margin-bottom: 0.4rem; }
+  .row-card .rule { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--accent); padding: 0.4rem 0.6rem; background: var(--surface); border-left: 2px solid var(--accent); margin-top: 0.5rem; }
+
+  /* PRIORITY CHAIN */
+  .priority-chain {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0.5rem 0;
+  }
+  .priority-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-top: none;
+    background: var(--surface);
+    font-size: 0.8rem;
+  }
+  .priority-item:first-child { border-top: 1px solid var(--border); }
+  .priority-num {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    min-width: 2rem;
+    text-align: center;
+    line-height: 1;
+  }
+  .priority-item strong { font-weight: 600; display: block; }
+  .priority-item span { color: var(--text-dim); font-size: 0.75rem; }
+  .p-yields { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--accent3); }
+
+  /* CURRENCY vs PROFICIENCY */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .compare-col { padding: 1.1rem; }
+  .compare-col:first-child { border-right: 1px solid var(--border); }
+  .compare-col h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid;
+  }
+  .compare-col.legal h4 { color: var(--accent2); border-color: var(--accent2); }
+  .compare-col.prof h4 { color: var(--accent5); border-color: var(--accent5); }
+  .compare-col ul { list-style: none; }
+  .compare-col ul li { font-size: 0.78rem; color: var(--text-dim); padding: 0.28rem 0; border-bottom: 1px solid var(--bg3); line-height: 1.4; }
+  .compare-col ul li::before { content: '• '; }
+  .compare-col ul li:last-child { border: none; }
+
+  /* MEDICAL TABLE */
+  .med-row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0; }
+  .med-card {
+    flex: 1; min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.9rem 1rem;
+  }
+  .med-card-num {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .med-card ul { list-style: none; }
+  .med-card ul li { font-size: 0.75rem; color: var(--text-dim); padding: 0.22rem 0; border-bottom: 1px solid var(--bg3); }
+  .med-card ul li:last-child { border: none; }
+  .med-card .validity { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text-dim); margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid var(--border); }
+
+  /* SCROLL PROGRESS */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--accent);
+    z-index: 999;
+    transition: width 0.1s;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* RAP REFERENCE CHIP */
+  .rap-ref {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    background: rgba(232,184,75,0.15);
+    border: 1px solid rgba(232,184,75,0.4);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin: 0.15rem 0.15rem 0.15rem 0;
+  }
+
+  /* HIDDEN by search */
+  .search-hidden { display: none !important; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .card-grid-3 { grid-template-columns: 1fr 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  @media (max-width: 600px) {
+    main { padding: 1.25rem; }
+    .card-grid-3 { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+
+  /* Accent color variants */
+  .c-yellow { --card-accent: var(--accent); }
+  .c-blue   { --card-accent: var(--accent2); }
+  .c-red    { --card-accent: var(--accent3); }
+  .c-green  { --card-accent: var(--accent4); }
+  .c-purple { --card-accent: var(--accent5); }
+
+  .section-tag.yellow { border-color: var(--accent); color: var(--accent); }
+  .section-tag.blue   { border-color: var(--accent2); color: var(--accent2); }
+  .section-tag.red    { border-color: var(--accent3); color: var(--accent3); }
+  .section-tag.green  { border-color: var(--accent4); color: var(--accent4); }
+  .section-tag.purple { border-color: var(--accent5); color: var(--accent5); }
+
+  .section-info h2.yellow { color: var(--accent); }
+  .section-info h2.blue   { color: var(--accent2); }
+  .section-info h2.red    { color: var(--accent3); }
+  .section-info h2.green  { color: var(--accent4); }
+  .section-info h2.purple { color: var(--accent5); }
+
+  .priority-num.p1 { color: var(--accent3); }
+  .priority-num.p2 { color: var(--accent); }
+  .priority-num.p3 { color: var(--accent2); }
+  .priority-num.p4 { color: var(--accent4); }
+  .priority-num.p5 { color: var(--text-dim); }
+
+  .med-card-num.c1 { color: var(--accent3); }
+  .med-card-num.c2 { color: var(--accent); }
+  .med-card-num.c3 { color: var(--accent4); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-badge">PPL</div>
+    <div>
+      <h1>MAPA CONCEPTUAL <span>RAP</span></h1>
+    </div>
+    <div class="header-sub">ESTRUCTURA · RAP 1 · RAP 61 · RAP 67 · RAP 91</div>
+    <div class="search-bar">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Buscar concepto…">
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-title">Navegación</div>
+
+    <div class="nav-label">Marco General</div>
+    <a class="nav-item" href="#marco-internacional" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent)"></div>MARCO INTERNACIONAL
+    </a>
+    <a class="nav-item active" href="#estructura" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent)"></div>Estructura de las RAP
+    </a>
+    <a class="nav-item" href="#rap1" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent2)"></div>RAP 1 — Definiciones
+    </a>
+
+    <div class="nav-sep"></div>
+    <div class="nav-label">Licencias y Médico</div>
+    <a class="nav-item" href="#rap61-gen" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent5)"></div>RAP 61 — Generalidades
+    </a>
+    <a class="nav-item" href="#rap61-alumno" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent5)"></div>RAP 61 — Alumno Piloto
+    </a>
+    <a class="nav-item" href="#rap61-ppl" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent5)"></div>RAP 61 — Piloto Privado
+    </a>
+    <a class="nav-item" href="#currency" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent4)"></div>Currency vs Proficiency
+    </a>
+    <a class="nav-item" href="#rap67" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent3)"></div>RAP 67 — Médico
+    </a>
+
+    <div class="nav-sep"></div>
+    <div class="nav-label">Reglas de Vuelo</div>
+    <a class="nav-item" href="#rap91-pic" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent)"></div>91.120 — Responsabilidad PIC
+    </a>
+    <a class="nav-item" href="#rap91-zonas" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent)"></div>91.130 — Zonas / Alturas
+    </a>
+    <a class="nav-item" href="#rap91-colision" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent)"></div>91.175 — Colisiones
+    </a>
+    <a class="nav-item" href="#rap91-paso" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent)"></div>91.185 — Derecho de Paso
+    </a>
+    <a class="nav-item" href="#rap91-luces" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent)"></div>91.190 — Luces
+    </a>
+    <a class="nav-item" href="#rap91-pvfr" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent2)"></div>91.300 — Mín. VFR
+    </a>
+    <a class="nav-item" href="#rap91-svfr" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent2)"></div>91.160 — SVFR
+    </a>
+    <a class="nav-item" href="#rap91-operacion" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent4)"></div>91.125 / .610 — Pre-vuelo
+    </a>
+    <a class="nav-item" href="#rap91-plan" onclick="activateNav(this)">
+      <div class="nav-dot" style="background:var(--accent4)"></div>91.210 / .215 — Plan Vuelo
+    </a>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="mainContent">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         SECCIÓN INDEPENDIENTE: MARCO INTERNACIONAL (NO DENTRO DE RAP)
+    ═══════════════════════════════════════════════════════════════ -->
+    <section class="section-block" id="marco-internacional">
+      <div class="section-header">
+        <div class="section-number">INT</div>
+        <div class="section-info">
+          <h2 class="yellow">MARCO INTERNACIONAL DEL DERECHO AÉREO</h2>
+          <p>Del nacimiento de la aviación al Convenio de Chicago, Libertades del Aire y Reglamento del Aire</p>
+        </div>
+        <div class="section-tag yellow">HISTORIA · JERARQUÍA · LIBERTADES</div>
+      </div>
+
+      <div class="card c-yellow" style="margin-bottom:1.5rem;">
+        <span class="card-tag">CRONOLOGÍA</span>
+        <h3>1. Orden Cronológico (Qué fue primero)</h3>
+        <table class="data-table">
+          <tr><th>Fecha</th><th>Evento</th><th>Contenido Principal</th></tr>
+          <tr><td class="td-accent">1903</td><td>Nacimiento de la aviación</td><td>Primer vuelo controlado y sostenido de los hermanos Wright (17 dic).</td></tr>
+          <tr><td class="td-accent">1914–1918</td><td>Primera Guerra Mundial</td><td>Desarrollo acelerado de la aviación militar.</td></tr>
+          <tr><td class="td-accent">1919</td><td>Convención de París</td><td>Primer tratado internacional. Crea la ICAN.</td></tr>
+          <tr><td class="td-accent">1939–1945</td><td>Segunda Guerra Mundial</td><td>Avance tecnológico masivo del transporte aéreo.</td></tr>
+          <tr><td class="td-accent">Nov 1944</td><td>Conferencia de Chicago</td><td>52 Estados discuten la regulación de la aviación civil en tiempos de paz.</td></tr>
+          <tr><td class="td-accent">7 dic 1944</td><td>Firma del Convenio de Chicago</td><td>Tratado base + acuerdos comerciales (Libertades del Aire).</td></tr>
+          <tr><td class="td-accent">4 abr 1947</td><td>Creación oficial de la OACI</td><td>Organismo permanente (sede en Montreal).</td></tr>
+        </table>
+      </div>
+
+      <div class="card c-blue" style="margin-bottom:1.5rem;">
+        <span class="card-tag">JERARQUÍA</span>
+        <h3>2. Jerarquía Institucional (Quién es quién)</h3>
+        <div class="flow" style="margin:1rem 0;">
+          <div class="flow-node accent"><strong>Nivel 1</strong><span>Convenio de Chicago 1944</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node accent2"><strong>Nivel 2</strong><span>OACI (ICAO)</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node accent3"><strong>Nivel 3</strong><span>Estructura OACI</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>Nivel 4</strong><span>IATA (industria)</span></div>
+        </div>
+        <ul style="font-size:0.82rem; color:var(--text-dim); line-height:1.6; padding-left:1rem;">
+          <li><strong>Nivel 1 — Convenio de Chicago (1944)</strong>: Tratado internacional base que establece soberanía, seguridad y comercio aéreo.</li>
+          <li><strong>Nivel 2 — OACI</strong>: Organismo intergubernamental de la ONU que administra y actualiza el Convenio.</li>
+          <li><strong>Nivel 3 — Estructura OACI</strong>: Asamblea (soberana), Consejo (33 Estados permanente), Comisiones técnicas y Secretaría.</li>
+          <li><strong>Nivel 4 — IATA</strong>: Asociación privada de aerolíneas (no gubernamental). Coordina aspectos comerciales.</li>
+        </ul>
+      </div>
+
+      <div class="card c-purple" style="margin-bottom:1.5rem;">
+        <span class="card-tag">OACI</span>
+        <h3>3. Metas y Objetivos de la OACI</h3>
+        <p>Desarrollar los principios y técnicas de la navegación aérea civil internacional y fomentar la planificación y el desarrollo del transporte aéreo internacional con el fin de:</p>
+        <div class="pill-row" style="margin-top:0.75rem;">
+          <span class="pill highlight">Crecimiento seguro y ordenado</span>
+          <span class="pill highlight">Desarrollo de técnicas aeronáuticas</span>
+          <span class="pill highlight">Transporte seguro, regular, eficiente y económico</span>
+          <span class="pill highlight">Prevenir competencia desleal</span>
+          <span class="pill highlight">Respeto a los derechos de los Estados</span>
+          <span class="pill highlight">Promover seguridad y todos los aspectos de la aeronáutica civil</span>
+        </div>
+      </div>
+
+      <div class="card c-red" style="margin-bottom:1.5rem;">
+        <span class="card-tag">ESPACIO AÉREO</span>
+        <h3>4. Conceptos de Espacio Aéreo (Jerarquía de soberanía)</h3>
+        <div class="priority-chain">
+          <div class="priority-item"><div class="priority-num p1">1</div><div><strong>SOBERANÍA</strong><span> — Derecho del Estado a imponer su legislación nacional sobre su espacio aéreo territorial.</span></div></div>
+          <div class="priority-item"><div class="priority-num p2">2</div><div><strong>TERRITORIO</strong><span> — Espacio aéreo sobre los límites definidos del territorio de un país a nivel del suelo.</span></div></div>
+          <div class="priority-item"><div class="priority-num p3">3</div><div><strong>ALTA MAR</strong><span> — Aguas fuera del mar territorial. Libertad de uso extendida a la aviación.</span></div></div>
+        </div>
+      </div>
+
+      <div class="card c-yellow card-expand" onclick="toggleExpand(this)" style="margin-bottom:1.5rem;">
+        <span class="card-tag">COMERCIAL</span>
+        <h3>5. Consideraciones Comerciales y Libertades del Aire</h3>
+        <p>La Conferencia de Chicago estableció derechos comerciales mediante <strong>Libertades del Aire</strong> y acuerdos bilaterales.</p>
+        <div style="margin:0.75rem 0; font-size:0.82rem;">
+          <strong style="color:var(--accent);">Acuerdos Internacionales de Chicago:</strong><br>
+          • <strong>Acuerdo de Tránsito</strong>: Permite sobrevuelo y aterrizajes técnicos.<br>
+          • <strong>Acuerdo de Transporte</strong>: Permite transporte de tráfico (pasajeros, carga y correo).
+        </div>
+        <span class="expand-toggle">+ Ver las 5 Libertades principales (existen 9 en total)</span>
+        <div class="expand-body">
+          <div class="priority-chain">
+            <div class="priority-item"><div class="priority-num p1">1</div><div><strong>Libertad 1</strong><span> — Sobrevuelo sin aterrizar.</span></div></div>
+            <div class="priority-item"><div class="priority-num p2">2</div><div><strong>Libertad 2</strong><span> — Aterrizaje técnico (no comercial).</span></div></div>
+            <div class="priority-item"><div class="priority-num p3">3</div><div><strong>Libertad 3</strong><span> — Desembarcar pasajeros/carga del país de origen.</span></div></div>
+            <div class="priority-item"><div class="priority-num p4">4</div><div><strong>Libertad 4</strong><span> — Embarcar pasajeros/carga hacia el país de origen.</span></div></div>
+            <div class="priority-item"><div class="priority-num p5">5</div><div><strong>Libertad 5</strong><span> — Transporte entre dos países extranjeros (quinta libertad).</span></div></div>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-dim); margin-top:0.4rem;">Las libertades 6 a 9 son adicionales y se negocian bilateralmente entre Estados.</p>
+        </div>
+      </div>
+
+      <div class="card c-blue" style="margin-bottom:1.5rem;">
+        <span class="card-tag">DEFINICIONES</span>
+        <h3>6. Definiciones Operativas Clave</h3>
+        <table class="data-table">
+          <tr><th>Término</th><th>Definición</th></tr>
+          <tr><td class="td-accent2"><strong>Vuelo Regular</strong></td><td>Programación acordada entre Estados (frecuencia, aeródromos, horarios y condiciones recíprocas). Ningún Estado está obligado a autorizar su operación.</td></tr>
+          <tr><td class="td-accent2"><strong>Vuelo No Regular</strong></td><td>Vuelo ocasional sin horario fijo. No puede ser rechazado por razones políticas o económicas.</td></tr>
+          <tr><td class="td-accent3"><strong>Cabotaje</strong></td><td>Transporte de pasajeros o mercancías entre dos puntos dentro de un mismo país por aeronave matriculada en otro país. La mayoría de los países lo rechazan (excepción: dentro de la UE).</td></tr>
+        </table>
+      </div>
+
+      <div class="card c-purple card-expand" onclick="toggleExpand(this)" style="margin-bottom:1.5rem;">
+        <span class="card-tag">ANEXO 2</span>
+        <h3>7. Reglamento del Aire (Anexo 2 del Convenio de Chicago)</h3>
+        <p>El <strong>Anexo 2</strong> establece el Reglamento del Aire de la OACI (Rules of the Air).</p>
+        <span class="expand-toggle">+ Ver detalles importantes</span>
+        <div class="expand-body">
+          <ul>
+            <li>Fue redactado inicialmente para aplicarse sobre <strong>alta mar</strong> y espacios aéreos sin soberanía específica.</li>
+            <li>Posteriormente fue adoptado por la mayoría de Estados Contratantes como base de su reglamento nacional.</li>
+            <li>Contiene las reglas generales de vuelo, reglas VFR, reglas IFR, responsabilidades del piloto al mando y separación entre aeronaves.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card c-green">
+        <span class="card-tag">DOCUMENTOS</span>
+        <h3>8. Jerarquía de Documentos</h3>
+        <div class="flow" style="margin:0.75rem 0;">
+          <div class="flow-node accent"><strong>Nivel 1</strong><span>Convenio de Chicago 1944</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node accent2"><strong>Nivel 2</strong><span>19 Anexos (incluye Anexo 2)</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node accent3"><strong>Nivel 3</strong><span>SARPs (dentro de cada Anexo)</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>Nivel 4</strong><span>PANS + Circulares</span></div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-dim);">Convenciones complementarias: Tokio (1963) y La Haya (1970) para reforzar la seguridad jurídica internacional.</p>
+      </div>
+    </section>
+
+    <!-- FIN DE LA SECCIÓN INDEPENDIENTE MARCO INTERNACIONAL -->
+
+    <!-- ═══════════════════════════════════
+         ESTRUCTURA DE LAS RAP (original)
+    ════════════════════════════════════ -->
+    <section class="section-block" id="estructura">
+      <div class="section-header">
+        <div class="section-number">00</div>
+        <div class="section-info">
+          <h2 class="yellow">ESTRUCTURA DE LAS RAP</h2>
+          <p>Regulaciones Aeronáuticas del Perú — Emitidas por la DGAC</p>
+        </div>
+        <div class="section-tag yellow">MARCO LEGAL</div>
+      </div>
+
+      <!-- Jerarquía normativa -->
+      <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:1rem;">La jerarquía normativa va de lo global a lo nacional. Cada nivel adapta y aplica el anterior:</p>
+      <div class="flow" style="margin-bottom:1.5rem;">
+        <div class="flow-node accent"><strong>OACI</strong><span>SARPs — Normas globales</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node accent2"><strong>SRVSOP</strong><span>LAR — Región Latinoamérica</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node accent3"><strong>DGAC Perú</strong><span>RAP — Norma nacional</span></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP</span>
+          <h3>¿Qué son las RAP?</h3>
+          <p>Conjunto de normas emitidas por la DGAC (Dirección General de Aeronáutica Civil) del Perú. Cubren desde la licencia de un piloto hasta la operación de un aeropuerto.</p>
+          <span class="expand-toggle">+ Ver partes principales</span>
+          <div class="expand-body">
+            <ul>
+              <li>RAP 1 — Definiciones y abreviaturas</li>
+              <li>RAP 11 — Servicios de tránsito aéreo</li>
+              <li>RAP 21 — Certificación de aeronaves</li>
+              <li>RAP 43 — Mantenimiento</li>
+              <li>RAP 61 — Licencias de pilotos</li>
+              <li>RAP 67 — Normas médicas y certificación</li>
+              <li>RAP 91 — Reglas de vuelo</li>
+              <li>RAP 119 — Certificación de operadores</li>
+              <li>RAP 121 — Transporte aéreo comercial</li>
+              <li>RAP 135 — Taxi aéreo</li>
+              <li>RAP 141 — Centros de instrucción (CIAC)</li>
+              <li>RAP 145 — Organizaciones de mantenimiento</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card c-blue card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">DGAC</span>
+          <h3>Autoridad Aeronáutica del Perú</h3>
+          <p>La Dirección General de Aeronáutica Civil es el organismo del Estado Peruano que regula y supervisa toda la aviación civil nacional.</p>
+          <span class="expand-toggle">+ Ver funciones</span>
+          <div class="expand-body">
+            <ul>
+              <li>Regular la aviación civil</li>
+              <li>Supervisar la seguridad operacional</li>
+              <li>Emitir reglamentos aeronáuticos (RAP)</li>
+              <li>Certificar operadores, aeronaves y personal</li>
+              <li>Aplicar sanciones (multas, suspensiones, revocaciones)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card c-purple">
+          <span class="card-tag">IMPORTANCIA</span>
+          <h3>¿Por qué conocer las RAP?</h3>
+          <p>Comunicación eficaz (idioma aeronáutico), seguridad operacional (prevenir colisiones), legalidad (mantener licencia vigente), y profesionalismo en la toma de decisiones.</p>
+          <div class="pill-row">
+            <span class="pill highlight">Comunicación</span>
+            <span class="pill highlight">Seguridad</span>
+            <span class="pill highlight">Legalidad</span>
+            <span class="pill highlight">Decisiones</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 1 — DEFINICIONES
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap1">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <div class="section-info">
+          <h2 class="blue">RAP 1 — DEFINICIONES Y ABREVIATURAS</h2>
+          <p>Términos esenciales que aparecen en toda la normativa aeronáutica</p>
+        </div>
+        <div class="section-tag blue">RAP 1</div>
+      </div>
+
+      <div class="card-grid">
+        <!-- Pilotos -->
+        <div class="card c-blue">
+          <span class="card-tag">TRIPULACIÓN</span>
+          <h3>Roles de los pilotos</h3>
+          <table class="data-table" style="margin-top:0.5rem;">
+            <tr><th>Sigla</th><th>Rol</th><th>Descripción</th></tr>
+            <tr><td class="td-accent2">PIC</td><td>Piloto al Mando</td><td>Responsable total de la operación y seguridad del vuelo</td></tr>
+            <tr><td class="td-accent2">PF</td><td>Pilot Flying</td><td>Piloto que en ese momento maneja los controles</td></tr>
+            <tr><td class="td-accent2">PM</td><td>Pilot Monitoring</td><td>Asiste al PF en operaciones multi-tripulación</td></tr>
+          </table>
+        </div>
+
+        <!-- ATS / ATC -->
+        <div class="card c-yellow">
+          <span class="card-tag">SERVICIOS ATC</span>
+          <h3>ATS vs ATC</h3>
+          <table class="data-table" style="margin-top:0.5rem;">
+            <tr><th>Sigla</th><th>Nombre</th><th>Función</th></tr>
+            <tr><td class="td-accent">ATS</td><td>Air Traffic Services</td><td>Prevenir colisiones, mantener flujo ordenado, proveer info</td></tr>
+            <tr><td class="td-accent">ATC</td><td>Air Traffic Control</td><td>Separación segura y organización eficiente del tráfico</td></tr>
+          </table>
+        </div>
+
+        <!-- VFR/IFR/VMC/IMC -->
+        <div class="card c-purple card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">REGLAS DE VUELO</span>
+          <h3>VFR · IFR · VMC · IMC</h3>
+          <p>Cuatro términos entrelazados que definen cómo y cuándo se puede volar. Las "reglas" son legales; las "condiciones" son meteorológicas.</p>
+          <span class="expand-toggle">+ Expandir definiciones</span>
+          <div class="expand-body">
+            <ul>
+              <li><strong style="color:var(--accent4)">VFR</strong> — Visual Flight Rules: operas con referencia visual al terreno y otras aeronaves, bajo VMC</li>
+              <li><strong style="color:var(--accent3)">IFR</strong> — Instrument Flight Rules: operas con instrumentos y navegación por referencias instrumentales</li>
+              <li><strong style="color:var(--accent4)">VMC</strong> — Condiciones meteorológicas visuales: permiten operar bajo VFR (buena visibilidad, lejos de nubes)</li>
+              <li><strong style="color:var(--accent3)">IMC</strong> — Condiciones meteorológicas por instrumentos: requieren operar bajo IFR</li>
+            </ul>
+            <div class="alert info" style="margin-top:0.75rem;">
+              <span class="alert-icon">💡</span>
+              <div><strong>Analogía:</strong> VMC/IMC son el "clima real"; VFR/IFR son las "reglas del juego". Puedes elegir IFR en VMC, pero si hay IMC <em>debes</em> volar IFR.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Noche Logística -->
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">NOCHE</span>
+          <h3>Noche Logística</h3>
+          <p>30 min después de la puesta del sol → 30 min antes de la salida del sol (hora local Perú).</p>
+          <p style="color:var(--accent);margin-top:0.4rem;font-family:'Space Mono',monospace;font-size:0.72rem;">USO: Contar horas de vuelo nocturno para requisitos de licencia</p>
+          <span class="expand-toggle">+ Ver implicación</span>
+          <div class="expand-body">
+            <ul>
+              <li>Si necesitas 10 h de vuelo nocturno para tu licencia PPL, debes volar dentro de este período</li>
+              <li>Es el período más amplio de los dos tipos de "noche"</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Noche Aeronáutica -->
+        <div class="card c-blue card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">NOCHE</span>
+          <h3>Noche Aeronáutica</h3>
+          <p>Desde el fin del crepúsculo civil vespertino hasta el comienzo del crepúsculo civil matutino.</p>
+          <p style="color:var(--accent2);margin-top:0.4rem;font-family:'Space Mono',monospace;font-size:0.72rem;">USO: Mínimos operacionales y luces obligatorias</p>
+          <span class="expand-toggle">+ Ver implicación</span>
+          <div class="expand-body">
+            <ul>
+              <li>Determina cuándo se aplican mínimos nocturnos (visibilidad, techo)</li>
+              <li>Cuando es obligatorio encender luces de navegación y anticolisión</li>
+              <li>Período más corto que la Noche Logística</li>
+              <li>Cuando ATC o plan de vuelo dicen "vuelo nocturno" → se refieren a ESTE período</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 61 — GENERALIDADES
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap61-gen">
+      <div class="section-header">
+        <div class="section-number">61</div>
+        <div class="section-info">
+          <h2 class="purple">RAP 61 — GENERALIDADES</h2>
+          <p>Secciones aplicables a todos los titulares de licencias aeronáuticas</p>
+        </div>
+        <div class="section-tag purple">RAP 61</div>
+      </div>
+
+      <div class="card-grid">
+        <!-- 61.035 -->
+        <div class="card c-red card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.035</span>
+          <h3>Sustancias Psicoactivas</h3>
+          <p>Ningún titular de licencia puede ejercer sus atribuciones bajo los efectos de cualquier sustancia psicoactiva — incluso si es terapéutica — que pueda impedir el ejercicio seguro de sus funciones.</p>
+          <span class="expand-toggle">+ Ver alcance</span>
+          <div class="expand-body">
+            <ul>
+              <li>Incluye estimulantes, depresoras, reguladoras o moduladoras de funciones neurosensoriales o neuromusculares</li>
+              <li>Aplica aunque la sustancia sea de prescripción médica</li>
+              <li>Abarca efectos directos Y ulteriores (resaca, etc.)</li>
+            </ul>
+            <div class="alert warn" style="margin-top:0.6rem;">
+              <span class="alert-icon">⚠️</span>
+              <div>Si tu médico te recetó algo, consulta con un médico aeronáutico ANTES de volar.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 61.036 -->
+        <div class="card c-red card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.036</span>
+          <h3>Delitos con Drogas</h3>
+          <p>Cualquier violación de leyes sobre narcóticos, marihuana o estimulantes es causa para acción sobre tu licencia.</p>
+          <span class="expand-toggle">+ Ver consecuencias</span>
+          <div class="expand-body">
+            <ul>
+              <li><strong style="color:var(--accent)">Denegar</strong> solicitud de licencia mientras dure el proceso judicial</li>
+              <li><strong style="color:var(--accent3)">Suspender</strong> licencia existente tan pronto la DGAC tenga conocimiento (con auto de apertura + orden de detención)</li>
+              <li><strong style="color:var(--accent3)">Revocar</strong> licencia tras sentencia condenatoria firme vinculada a hechos en ejercicio de funciones</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 61.070 -->
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.070</span>
+          <h3>Exámenes Teóricos</h3>
+          <p>Requisitos y condiciones para los exámenes de conocimientos ante la DGAC.</p>
+          <span class="expand-toggle">+ Ver detalle</span>
+          <div class="expand-body">
+            <ul>
+              <li>Mínimo para aprobar: <strong style="color:var(--accent4)">75%</strong> (pilotos) / <strong style="color:var(--accent4)">90%</strong> (instructores de vuelo)</li>
+              <li>Si reprueba: puede repetir tras 30 días calendario, o antes con declaración de instructor</li>
+              <li>Si reprueba 3 veces: debe volver a un CIAC para curso teórico completo</li>
+              <li>Vigencia de evaluación aprobada: <strong style="color:var(--accent)">1 año calendario</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 61.130 -->
+        <div class="card c-green card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.130</span>
+          <h3>Experiencia Reciente</h3>
+          <p>Para actuar como PIC o tripulante de vuelo: dentro de los <strong style="color:var(--accent4)">90 días calendarios</strong> anteriores debes haber completado ciertos requisitos.</p>
+          <span class="expand-toggle">+ Ver requisitos diurno / nocturno</span>
+          <div class="expand-body">
+            <ul>
+              <li><strong>Diurno:</strong> 3 despegues y 3 aterrizajes como único piloto en los controles</li>
+              <li>En aeronave de misma categoría, clase y tipo si aplica</li>
+              <li>Si es avión con rueda de cola: aterrizajes hasta detención completa</li>
+              <li><strong>Nocturno (para llevar pasajeros):</strong> 3 T/O y 3 aterrizajes completos (full stop) en período nocturno, misma categoría/clase</li>
+            </ul>
+            <div class="alert info">
+              <span class="alert-icon">💡</span>
+              <div>Analogía: Es como renovar el carné de conducir practicando. Sin esto, puedes volar solo, pero no llevar pasajeros.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 61 — ALUMNO PILOTO
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap61-alumno">
+      <div class="section-header">
+        <div class="section-number">61A</div>
+        <div class="section-info">
+          <h2 class="purple">RAP 61 — ALUMNO PILOTO</h2>
+          <p>Secciones 61.195 y 61.205 — Requisitos y limitaciones</p>
+        </div>
+        <div class="section-tag purple">ALUMNO</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-purple card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.195</span>
+          <h3>Requisitos para Licencia de Alumno</h3>
+          <p>Condiciones mínimas que debes cumplir para solicitar la licencia de alumno piloto.</p>
+          <span class="expand-toggle">+ Ver requisitos</span>
+          <div class="expand-body">
+            <ul>
+              <li>Mínimo <strong style="color:var(--accent)">16 años</strong> de edad</li>
+              <li>Autorización de padres o tutor si es menor de 18 años</li>
+              <li>Estar cursando educación secundaria (mínimo)</li>
+              <li>Certificado médico aeronáutico <strong style="color:var(--accent)">Clase 2</strong> vigente (RAP 67)</li>
+              <li>Capaz de leer, hablar y comprender Español</li>
+              <li>Acreditar certificado de conocimientos aeronáuticos (RAP 61.200 b)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card c-red card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.205</span>
+          <h3>Limitaciones del Alumno</h3>
+          <p>Un alumno piloto NO puede actuar como PIC en diversas situaciones. Estas restricciones existen para proteger al alumno y al público.</p>
+          <span class="expand-toggle">+ Ver restricciones completas</span>
+          <div class="expand-body">
+            <ul>
+              <li>❌ Transportar pasajeros</li>
+              <li>❌ Transportar carga por compensación o arrendamiento</li>
+              <li>❌ Vuelos por compensación o arrendamiento</li>
+              <li>❌ Promociones comerciales</li>
+              <li>❌ Vuelos internacionales</li>
+              <li>❌ Visibilidad en vuelo y terrestre menor a 5 km</li>
+              <li>❌ Cuando no se pueda volar por referencias visuales en superficie</li>
+              <li>❌ Contra cualquier limitación anotada en bitácora por instructor</li>
+              <li>❌ En aeronave que requiera más de un piloto (salvo instrucción)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 61 — PILOTO PRIVADO
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap61-ppl">
+      <div class="section-header">
+        <div class="section-number">61P</div>
+        <div class="section-info">
+          <h2 class="purple">RAP 61 — PILOTO PRIVADO (PPL)</h2>
+          <p>Secciones 61.230 · 61.235 · 61.240 · 61.245 · 61.255</p>
+        </div>
+        <div class="section-tag purple">PPL</div>
+      </div>
+
+      <!-- Requisitos idoneidad -->
+      <div class="card c-purple card-expand" onclick="toggleExpand(this)" style="margin-bottom:1rem;">
+        <span class="card-tag">RAP 61.230</span>
+        <h3>Condiciones de Idoneidad — PPL</h3>
+        <p>Requisitos previos para solicitar la licencia de piloto privado.</p>
+        <span class="expand-toggle">+ Ver todos los requisitos</span>
+        <div class="expand-body">
+          <ul>
+            <li>Mínimo <strong style="color:var(--accent)">17 años</strong> de edad (permiso notarial si menor de 18)</li>
+            <li>Leer, hablar y comprender Español</li>
+            <li>Demostrar competencia en Inglés (RAP 61.155 y Apéndice 2)</li>
+            <li>Haber culminado educación secundaria completa</li>
+            <li>Certificado médico aeronáutico <strong style="color:var(--accent)">Clase 2</strong> vigente (RAP 67)</li>
+            <li>Aprobar examen escrito ante la DGAC (materias RAP 61.235)</li>
+            <li>Aprobar prueba de pericia en vuelo y examen oral ante Inspector DGAC</li>
+            <li>Cumplir requisitos para las habilitaciones solicitadas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <!-- 61.235 materias -->
+        <div class="card c-blue card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.235</span>
+          <h3>Conocimientos Aeronáuticos</h3>
+          <p>Materias que debes demostrar haber completado en un CIAC para la licencia PPL.</p>
+          <span class="expand-toggle">+ Ver materias</span>
+          <div class="expand-body">
+            <ul>
+              <li>Derecho aéreo</li>
+              <li>Conocimiento general de las aeronaves</li>
+              <li>Performance, planificación y carga de vuelo</li>
+              <li>Actuación humana (Factores Humanos)</li>
+              <li>Meteorología</li>
+              <li>Navegación</li>
+              <li>Procedimientos operacionales</li>
+              <li>Principios de vuelo</li>
+              <li>Radiotelefonía</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 61.245 experiencia -->
+        <div class="card c-green card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.245</span>
+          <h3>Experiencia de Vuelo — Avión</h3>
+          <p>Mínimo <strong style="color:var(--accent4)">40 horas</strong> de instrucción y vuelo solo (categoría avión).</p>
+          <span class="expand-toggle">+ Ver desglose de horas</span>
+          <div class="expand-body">
+            <ul>
+              <li>20 h de instrucción en doble mando</li>
+              <li>10 h de vuelo solo diurno (incluye 5 h de travesía)</li>
+              <li>1 vuelo de travesía mín. 150 NM con 2 aterrizajes completos en 2 aeródromos distintos</li>
+              <li>Hasta 5 h en simulador aprobado por DGAC</li>
+              <li>3 h de vuelo nocturno local: 10 T/O y 10 aterrizajes hasta detenerse completamente</li>
+              <li>3 h de instrucción en vuelo por instrumentos</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 61.255 atribuciones -->
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 61.255</span>
+          <h3>Atribuciones y Limitaciones PPL</h3>
+          <p>El PPL puede actuar como PIC o copiloto en vuelos <strong style="color:var(--accent)">no remunerados</strong>.</p>
+          <span class="expand-toggle">+ Ver condiciones nocturnas</span>
+          <div class="expand-body">
+            <ul>
+              <li>Sin remuneración alguna en el desempeño de sus funciones</li>
+              <li>Para vuelo nocturno: debe haber recibido instrucción en doble mando nocturno (despegues, aterrizajes, travesía)</li>
+              <li>Para vuelo nocturno: requiere habilitación de instrumentos (IFR rating)</li>
+            </ul>
+            <div class="alert warn">
+              <span class="alert-icon">⚠️</span>
+              <div>No puedes cobrar por llevar a alguien en tu avión con licencia PPL. Eso requiere CPL (Licencia Comercial).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         CURRENCY VS PROFICIENCY
+    ════════════════════════════════════ -->
+    <section class="section-block" id="currency">
+      <div class="section-header">
+        <div class="section-number">CY</div>
+        <div class="section-info">
+          <h2 class="green">CURRENCY vs PROFICIENCY</h2>
+          <p>La diferencia entre ser legal y ser realmente competente</p>
+        </div>
+        <div class="section-tag green">61.130</div>
+      </div>
+
+      <div class="compare-grid" style="margin-bottom:1rem;">
+        <div class="compare-col legal">
+          <h4>CURRENCY</h4>
+          <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:0.75rem;">¿Estoy <em>legal</em> para volar?</p>
+          <ul>
+            <li>Mínimo legal establecido por la RAP</li>
+            <li>Diurno con pasajeros: 3 T/O + 3 aterrizajes en 90 días (misma clase/tipo)</li>
+            <li>Nocturno con pasajeros: 3 T/O + 3 aterrizajes full stop, en período nocturno, en 90 días</li>
+            <li>Puedes volar solo sin cumplirlo, pero NO llevar pasajeros</li>
+            <li>Exigido por la DGAC y aerolíneas</li>
+          </ul>
+        </div>
+        <div class="compare-col prof">
+          <h4>PROFICIENCY</h4>
+          <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:0.75rem;">¿Soy <em>competente</em> para volar con seguridad?</p>
+          <ul>
+            <li>Calidad y nivel real de habilidad</li>
+            <li>Más allá del mínimo legal</li>
+            <li>Manejo de condiciones variables (viento cruzado, turbulencia)</li>
+            <li>Situaciones inesperadas (emergencias, fallas)</li>
+            <li>Conciencia situacional constante</li>
+            <li>Lo exiges tú mismo como profesional</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert warn">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>Truco de examen:</strong> Un piloto puede estar legalmente <em>current</em> pero no ser <em>proficient</em>. Currency es el piso legal; Proficiency es el techo profesional. El primero te mantiene volando; el segundo te mantiene vivo.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 67 — MÉDICO
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap67">
+      <div class="section-header">
+        <div class="section-number">67</div>
+        <div class="section-info">
+          <h2 class="red">RAP 67 — NORMAS MÉDICAS</h2>
+          <p>Clases de certificados médicos, aplicación y vigencia</p>
+        </div>
+        <div class="section-tag red">RAP 67</div>
+      </div>
+
+      <div class="med-row">
+        <div class="med-card">
+          <div class="med-card-num c1">CL.1</div>
+          <strong style="font-size:0.8rem;color:var(--text);">Clase 1</strong>
+          <ul>
+            <li>Piloto Comercial (CPL) — avión, dirigible, helicóptero, VTOL</li>
+            <li>Licencia Multi-Piloto (MPL)</li>
+            <li>Piloto de Transporte de Línea Aérea (PTLA)</li>
+          </ul>
+          <div class="validity">⏱ VIGENCIA: 12 meses</div>
+        </div>
+        <div class="med-card">
+          <div class="med-card-num c2">CL.2</div>
+          <strong style="font-size:0.8rem;color:var(--text);">Clase 2</strong>
+          <ul>
+            <li>Navegante de vuelo</li>
+            <li>Mecánico de a bordo</li>
+            <li>Piloto Privado (PPL) — avión, dirigible, helicóptero, VTOL</li>
+            <li>Piloto de planeador y globo libre</li>
+            <li>Alumno piloto</li>
+            <li>Tripulante de cabina</li>
+          </ul>
+          <div class="validity">⏱ VIGENCIA: 24 meses generales<br>• Mayores de 40: 12 meses<br>• Mayores de 60: 6 meses<br>• Tripulante cabina: 36 meses</div>
+        </div>
+        <div class="med-card">
+          <div class="med-card-num c3">CL.3</div>
+          <strong style="font-size:0.8rem;color:var(--text);">Clase 3</strong>
+          <ul>
+            <li>Controlador de tránsito aéreo (ATC)</li>
+            <li>Operador AFIS</li>
+            <li>Alumno piloto a distancia (RPAS)</li>
+          </ul>
+          <div class="validity">⏱ VIGENCIA: 36 meses<br>• Mayores de 40: 12 meses<br>• Mayores de 60: 6 meses</div>
+        </div>
+      </div>
+
+      <div class="alert info" style="margin-top:0.75rem;">
+        <span class="alert-icon">💡</span>
+        <div><strong>Para el examen PPL:</strong> Tu licencia PPL requiere mínimo Clase 2. Si quieres habilitación IFR como piloto privado, también deberás cumplir los requisitos de visión y audición de la Clase 1.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91 — RESPONSABILIDAD PIC
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-pic">
+      <div class="section-header">
+        <div class="section-number">91</div>
+        <div class="section-info">
+          <h2 class="yellow">RAP 91 — REGLAS DE VUELO Y OPERACIÓN GENERAL</h2>
+          <p>91.120 — Responsabilidad del Piloto al Mando</p>
+        </div>
+        <div class="section-tag yellow">RAP 91</div>
+      </div>
+
+      <div class="card c-yellow" style="margin-bottom:1rem;">
+        <span class="card-tag">RAP 91.120</span>
+        <h3>Responsabilidad del PIC</h3>
+        <p>El PIC es responsable de la operación, seguridad operacional y protección de la aeronave, tripulación, pasajeros y carga — <em>manipule o no los mandos</em>.</p>
+        <div class="pill-row">
+          <span class="pill highlight">Seguridad operacional</span>
+          <span class="pill highlight">Tripulación</span>
+          <span class="pill highlight">Pasajeros</span>
+          <span class="pill highlight">Carga</span>
+          <span class="pill highlight">Cumplimiento RAP</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-red">
+          <span class="card-tag">INCAPACIDAD</span>
+          <h3>No iniciar el vuelo si…</h3>
+          <p>Algún tripulante está incapacitado por lesiones, enfermedad, fatiga o efectos de sustancias psicoactivas.</p>
+        </div>
+        <div class="card c-red">
+          <span class="card-tag">EN VUELO</span>
+          <h3>No continuar el vuelo si…</h3>
+          <p>Las facultades de la tripulación se reducen significativamente. Debe aterrizarse en el aeródromo adecuado más próximo.</p>
+        </div>
+        <div class="card c-yellow">
+          <span class="card-tag">EMERGENCIAS RADIO</span>
+          <h3>MAYDAY vs PAN PAN</h3>
+          <table class="data-table" style="margin-top:0.5rem;">
+            <tr><th>Señal</th><th>Tipo</th><th>Cuándo</th></tr>
+            <tr><td class="td-accent3">MAYDAY ×3</td><td>DISTRESS (Socorro)</td><td>Peligro grave e inminente (incendio, pérdida de control, incapacitación piloto)</td></tr>
+            <tr><td class="td-accent">PAN PAN ×3</td><td>URGENCY (Urgencia)</td><td>Seguridad comprometida pero sin peligro inminente (piloto perdido, problema menor)</td></tr>
+          </table>
+        </div>
+        <div class="card c-blue">
+          <span class="card-tag">ACCIDENTES</span>
+          <h3>Notificación Obligatoria</h3>
+          <p>El PIC debe notificar a la autoridad más próxima por el medio más rápido disponible en caso de accidente o incidente grave (personas muertas, heridas graves, daños importantes).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91 — ZONAS Y ALTURAS
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-zonas">
+      <div class="section-header">
+        <div class="section-number">91B</div>
+        <div class="section-info">
+          <h2 class="yellow">ZONAS PROHIBIDAS · RESTRINGIDAS · ALTURAS MÍN.</h2>
+          <p>RAP 91.130 y RAP 91.145</p>
+        </div>
+        <div class="section-tag yellow">91.130 / 91.145</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-red">
+          <span class="card-tag">RAP 91.130</span>
+          <h3>Zonas Prohibidas y Restringidas</h3>
+          <p>El PIC NO debe operar en zona prohibida o restringida publicada en AIP y/o NOTAM, a menos que se ajuste a las condiciones de restricción o cuente con permiso de la autoridad competente.</p>
+          <div class="pill-row">
+            <span class="pill highlight">AIP</span>
+            <span class="pill highlight">NOTAM</span>
+            <span class="pill">Permiso autoridad</span>
+          </div>
+        </div>
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.145</span>
+          <h3>Alturas Mínimas</h3>
+          <p>Las aeronaves no volarán sobre aglomeraciones, pueblos, lugares habitados o reuniones de personas al aire libre, salvo que permita un aterrizaje de emergencia sin peligro excesivo.</p>
+          <span class="expand-toggle">+ Ver zonas cubiertas</span>
+          <div class="expand-body">
+            <ul>
+              <li>Aglomeraciones de edificios en ciudades</li>
+              <li>Pueblos</li>
+              <li>Lugares habitados</li>
+              <li>Reuniones de personas al aire libre</li>
+            </ul>
+            <div class="alert info">
+              <span class="alert-icon">💡</span>
+              <div>No se especifica altura exacta en 91.145 (eso lo establecen 91.315 para VFR). La norma exige poder aterrizar sin peligro si hay emergencia.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card c-green card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.315</span>
+          <h3>Altitudes Mínimas VFR</h3>
+          <p>Altitudes mínimas específicas para vuelos VFR, excepto durante despegue y aterrizaje.</p>
+          <span class="expand-toggle">+ Ver alturas</span>
+          <div class="expand-body">
+            <ul>
+              <li><strong style="color:var(--accent3)">Zonas congestionadas / reuniones:</strong> 300 m (1 000 ft) sobre obstáculo más alto en radio de 600 m (2 000 ft)</li>
+              <li><strong style="color:var(--accent4)">Cualquier otro lugar:</strong> mínimo 150 m (500 ft) sobre la superficie (tierra o agua)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card c-yellow">
+          <span class="card-tag">RAP 91.165</span>
+          <h3>Velocidad Máxima</h3>
+          <p>Por debajo de <strong style="color:var(--accent)">10 000 ft</strong> sobre el terreno: máximo <strong style="color:var(--accent)">250 nudos IAS</strong>, salvo autorización ATC o si la velocidad mínima de seguridad es mayor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91 — COLISIONES
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-colision">
+      <div class="section-header">
+        <div class="section-number">175</div>
+        <div class="section-info">
+          <h2 class="yellow">RAP 91.175 — PREVENCIÓN DE COLISIONES</h2>
+          <p>La regla madre de la seguridad: ninguna norma exime al PIC de evitar una colisión</p>
+        </div>
+        <div class="section-tag yellow">91.175</div>
+      </div>
+
+      <div class="alert danger" style="margin-bottom:1rem;">
+        <span class="alert-icon">🔴</span>
+        <div><strong>Regla fundamental:</strong> Ninguna de las reglas de vuelo eximirá al PIC de la responsabilidad de proceder en la forma más eficaz para prevenir una colisión. Incluso si tienes derecho de paso, si el otro no cede, MANIOBRA.</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-red">
+          <span class="card-tag">RAP 91.175 a)</span>
+          <h3>Maniobras ACAS/TCAS</h3>
+          <p>El PIC debe llevar a cabo las maniobras anticolisión basadas en los avisos de resolución del equipo ACAS/TCAS instalado en la aeronave.</p>
+        </div>
+        <div class="card c-yellow">
+          <span class="card-tag">RAP 91.175 b)</span>
+          <h3>Vigilancia Constante</h3>
+          <p>El PIC debe ejercer la vigilancia a bordo sea cual fuere el tipo de vuelo, clase de espacio aéreo o mientras circule en el área de movimiento de un aeródromo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91.185 — DERECHO DE PASO
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-paso">
+      <div class="section-header">
+        <div class="section-number">185</div>
+        <div class="section-info">
+          <h2 class="yellow">RAP 91.185 — PROXIMIDAD Y DERECHO DE PASO</h2>
+          <p>Las reglas más importantes para el PPL — quién cede y cómo</p>
+        </div>
+        <div class="section-tag yellow">91.185</div>
+      </div>
+
+      <!-- Prioridad por tipo de aeronave -->
+      <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:0.75rem;"><strong style="color:var(--text)">Prioridad por tipo de aeronave:</strong> (el de mayor prioridad tiene derecho de paso)</p>
+      <div class="priority-chain" style="margin-bottom:1.5rem;">
+        <div class="priority-item">
+          <div class="priority-num p1">1</div>
+          <div><strong>Globos libres</strong><span> — Máxima prioridad, menor maniobrabilidad</span></div>
+          <span class="p-yields">— nadie cede a globos</span>
+        </div>
+        <div class="priority-item">
+          <div class="priority-num p2">2</div>
+          <div><strong>Planeadores</strong><span> — Solo ceden a globos</span></div>
+          <span class="p-yields">globos ↑ ceden planeadores ↓</span>
+        </div>
+        <div class="priority-item">
+          <div class="priority-num p3">3</div>
+          <div><strong>Dirigibles</strong><span> — Ceden a planeadores y globos</span></div>
+          <span class="p-yields">planeadores + globos ↑</span>
+        </div>
+        <div class="priority-item">
+          <div class="priority-num p4">4</div>
+          <div><strong>Aviones (propulsión mecánica)</strong><span> — Ceden a dirigibles, planeadores y globos; también ceden a aeronaves remolcando</span></div>
+          <span class="p-yields">todos los anteriores ↑</span>
+        </div>
+        <div class="priority-item">
+          <div class="priority-num p5">5</div>
+          <div><strong>Aeronaves remolcadas</strong><span> — Ceden a todos excepto los que remolcan</span></div>
+          <span class="p-yields">menor prioridad</span>
+        </div>
+      </div>
+
+      <!-- Reglas de encuentro -->
+      <div class="row-grid">
+        <div class="row-card">
+          <div class="row-card-title">⬆️⬇️ ACERCÁNDOSE DE FRENTE</div>
+          <p>Dos aeronaves se acercan de frente con riesgo de colisión.</p>
+          <div class="rule">Ambas viran a la DERECHA. Ninguna tiene derecho de paso.</div>
+        </div>
+        <div class="row-card">
+          <div class="row-card-title">↗️↘️ CONVERGENCIA</div>
+          <p>Dos aeronaves al mismo nivel convergen. La que tiene a la otra a su <strong>derecha debe ceder el paso</strong>, virando a la derecha y pasando por detrás.</p>
+          <div class="rule">Regla: "El que tiene tráfico a su derecha, cede"</div>
+        </div>
+        <div class="row-card">
+          <div class="row-card-title">➡️➡️ ALCANCE (OVERTAKING)</div>
+          <p>Una aeronave adelanta a otra por detrás (ángulo &lt;70° del plano de simetría). El avión adelantado tiene derecho de paso.</p>
+          <div class="rule">El que adelanta vira a la DERECHA y se mantiene fuera hasta quedar despejado</div>
+        </div>
+        <div class="row-card">
+          <div class="row-card-title">🛫 DESPEGUE</div>
+          <p>Toda aeronave en rodaje en área de maniobras cede el paso a las aeronaves que estén despegando o por despegar.</p>
+          <div class="rule">Tierra cede a quien despega</div>
+        </div>
+        <div class="row-card">
+          <div class="row-card-title">🛬 ATERRIZAJE</div>
+          <p>Las aeronaves en vuelo o en tierra ceden a las que estén aterrizando o en fases finales de aproximación. Si dos aproximan: la de nivel inferior tiene prioridad (pero no debe "colarse").</p>
+          <div class="rule">Aviones con motor ceden a planeadores en aterrizaje</div>
+        </div>
+        <div class="row-card">
+          <div class="row-card-title">🆘 EMERGENCIA</div>
+          <p>Si una aeronave declara emergencia y debe aterrizar, todas las demás le ceden el paso.</p>
+          <div class="rule">Emergencia = prioridad absoluta</div>
+        </div>
+      </div>
+
+      <!-- Movimiento superficie -->
+      <p style="font-size:0.82rem;color:var(--text-dim);margin:1.25rem 0 0.75rem;"><strong style="color:var(--text)">Movimiento de aeronaves en superficie:</strong></p>
+      <div class="card-grid">
+        <div class="card c-yellow">
+          <span class="card-tag">SUPERFICIE — FRENTE</span>
+          <h3>Dos aeronaves de frente en rodaje</h3>
+          <p>Ambas se detienen, o ambas alteran su curso hacia la <strong style="color:var(--accent)">derecha</strong> para mantener distancia suficiente.</p>
+        </div>
+        <div class="card c-yellow">
+          <span class="card-tag">SUPERFICIE — CONVERGENCIA</span>
+          <h3>Convergencia en rodaje</h3>
+          <p>La que tiene a la otra a su <strong style="color:var(--accent)">derecha cede</strong> el paso. Misma regla que en vuelo.</p>
+        </div>
+        <div class="card c-yellow">
+          <span class="card-tag">SUPERFICIE — ALCANCE</span>
+          <h3>Alcance en rodaje</h3>
+          <p>La que es alcanzada tiene derecho de paso. La que alcanza mantiene suficiente distancia de la trayectoria de la otra.</p>
+        </div>
+        <div class="card c-blue">
+          <span class="card-tag">PUNTO DE ESPERA</span>
+          <h3>Puntos de espera de pista</h3>
+          <p>En rodaje por área de maniobras, la aeronave se detendrá en todos los puntos de espera de pista, a menos que la torre ATC autorice lo contrario.</p>
+        </div>
+      </div>
+
+      <!-- Proximidades aeródromo -->
+      <p style="font-size:0.82rem;color:var(--text-dim);margin:1.25rem 0 0.75rem;"><strong style="color:var(--text)">Vuelo en proximidades del aeródromo:</strong></p>
+      <div class="card c-blue" style="margin-bottom:0.5rem;">
+        <span class="card-tag">PROXIMIDADES</span>
+        <h3>Operación cerca de un aeródromo</h3>
+        <div class="expand-body" style="display:block;margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid var(--border);">
+          <ul>
+            <li>Observar el tráfico del aeródromo para evitar colisiones</li>
+            <li>Ajustarse o evitar el patrón de tráfico de otras aeronaves</li>
+            <li>Efectuar todos los virajes a la <strong style="color:var(--accent2)">izquierda</strong> al aproximar y después del despegue (salvo indicación contraria → circuito a la derecha)</li>
+            <li>Aterrizar y despegar contra el viento (salvo seguridad, configuración de pista u otras consideraciones)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91.190 — LUCES
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-luces">
+      <div class="section-header">
+        <div class="section-number">190</div>
+        <div class="section-info">
+          <h2 class="yellow">RAP 91.190 — LUCES DE LAS AERONAVES</h2>
+          <p>Entre puesta y salida del sol — o período prescrito por la DGAC</p>
+        </div>
+        <div class="section-tag yellow">91.190</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-blue">
+          <span class="card-tag">EN VUELO</span>
+          <h3>Luces requeridas en vuelo</h3>
+          <table class="data-table" style="margin-top:0.5rem;">
+            <tr><th>Luz</th><th>Propósito</th></tr>
+            <tr><td class="td-accent3">Anticolisión</td><td>Llamar la atención hacia la aeronave</td></tr>
+            <tr><td class="td-accent2">Navegación</td><td>Indicar la trayectoria relativa a observadores</td></tr>
+          </table>
+          <div class="alert info" style="margin-top:0.75rem;">
+            <span class="alert-icon">💡</span>
+            <div>No deben ostentarse otras luces que puedan confundirse con las de navegación.</div>
+          </div>
+        </div>
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">EN TIERRA — ÁREA MOVIMIENTO</span>
+          <h3>Luces requeridas en tierra</h3>
+          <p>Múltiples requisitos según estado de la aeronave en el área de movimiento del aeródromo.</p>
+          <span class="expand-toggle">+ Ver detalle</span>
+          <div class="expand-body">
+            <ul>
+              <li>Luces de navegación → indicar trayectoria relativa</li>
+              <li>Luces de extremidades de estructura → si no está iluminada por otro medio</li>
+              <li>Luces de presencia → destacar la presencia de la aeronave</li>
+              <li>Si motores en funcionamiento → luces que indiquen este hecho</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91.300 — MÍNIMOS VFR
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-pvfr">
+      <div class="section-header">
+        <div class="section-number">300</div>
+        <div class="section-info">
+          <h2 class="blue">RAP 91.300 / 91.305 — MÍNIMOS Y RESTRICCIONES VFR</h2>
+          <p>Condiciones mínimas para operar bajo reglas visuales</p>
+        </div>
+        <div class="section-tag blue">91.300</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-blue">
+          <span class="card-tag">RAP 91.300</span>
+          <h3>Mínimos Meteorológicos VFR</h3>
+          <p>Los vuelos VFR se realizan con visibilidad y distancia a las nubes iguales o superiores a los valores establecidos en la tabla de mínimos VFR por clase de espacio aéreo.</p>
+          <div class="alert info" style="margin-top:0.75rem;">
+            <span class="alert-icon">💡</span>
+            <div>Consulta la tabla específica de mínimos VFR en la RAP. Varía según clase de espacio aéreo (B, C, D, E, F, G) y altitud.</div>
+          </div>
+        </div>
+
+        <div class="card c-red card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">CONDICIONES T/O Y ATERRIZAJE en CTR</span>
+          <h3>Mínimos para CTR — VFR</h3>
+          <p>En una zona de control (CTR) VFR NO se permite despegar/aterrizar si:</p>
+          <span class="expand-toggle">+ Ver condiciones</span>
+          <div class="expand-body">
+            <ul>
+              <li>Techo de nubes inferior a <strong style="color:var(--accent3)">450 m (1 500 ft)</strong></li>
+              <li>Visibilidad en tierra inferior a <strong style="color:var(--accent3)">5 km (3 SM)</strong></li>
+            </ul>
+            <div class="alert warn">
+              <span class="alert-icon">⚠️</span>
+              <div>Si el clima está por debajo de estos mínimos, necesitas solicitar autorización SVFR (VFR Especial).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.305</span>
+          <h3>Restricciones VFR por FL/Velocidad</h3>
+          <p>Hay límites de nivel de vuelo para operaciones VFR.</p>
+          <span class="expand-toggle">+ Ver límites</span>
+          <div class="expand-body">
+            <ul>
+              <li>No VFR por encima del <strong style="color:var(--accent)">FL200</strong></li>
+              <li>No VFR a velocidades transónicas o supersónicas</li>
+              <li>No VFR por encima del <strong style="color:var(--accent)">FL285</strong> cuando aplica RVSM</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card c-green card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.320</span>
+          <h3>Altitud de Crucero VFR — Regla Semicircular</h3>
+          <p>En crucero por encima de la altitud de transición (~3 000 ft AGL), aplica la regla semicircular según la trayectoria magnética.</p>
+          <span class="expand-toggle">+ Ver regla</span>
+          <div class="expand-body">
+            <ul>
+              <li>Trayectorias <strong style="color:var(--accent4)">000°–179°</strong> (Este): niveles de vuelo impares (ODD) + 500 ft</li>
+              <li>Trayectorias <strong style="color:var(--accent3)">180°–359°</strong> (Oeste): niveles de vuelo pares (EVEN) + 500 ft</li>
+              <li>En espacio aéreo controlado: el ATC asigna el nivel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91.160 — SVFR
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-svfr">
+      <div class="section-header">
+        <div class="section-number">160</div>
+        <div class="section-info">
+          <h2 class="blue">RAP 91.160 — VFR ESPECIAL (SVFR)</h2>
+          <p>Vuelo VFR cuando las condiciones están por debajo de mínimos estándar</p>
+        </div>
+        <div class="section-tag blue">91.160</div>
+      </div>
+
+      <div class="card c-blue" style="margin-bottom:1rem;">
+        <span class="card-tag">SVFR — ¿QUÉ ES?</span>
+        <h3>VFR Especial</h3>
+        <p>Permite operar dentro de una zona de control (CTR) cuando la visibilidad o el techo están por debajo de los mínimos VFR estándar, con autorización ATC. Requiere aprobación de la dependencia de control de aproximación.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-green">
+          <span class="card-tag">CONDICIÓN MÍNIMA</span>
+          <h3>Visibilidad mínima para SVFR</h3>
+          <p>Visibilidad en tierra <strong style="color:var(--accent4)">no inferior a 1 500 m</strong>.</p>
+          <p style="color:var(--text-dim);font-size:0.78rem;margin-top:0.4rem;">Además: debes mantenerte libre de nubes y con la superficie a la vista en todo momento.</p>
+        </div>
+        <div class="card c-blue">
+          <span class="card-tag">QUÉ PERMITE</span>
+          <h3>Operaciones SVFR autorizadas</h3>
+          <p>Entrar al CTR para aterrizar, despegar o salir. Cruzar el CTR. Operar localmente dentro del CTR.</p>
+        </div>
+        <div class="card c-yellow">
+          <span class="card-tag">PROCEDIMIENTO</span>
+          <h3>Cómo solicitar SVFR</h3>
+          <p>Contactar APP o Torre, indicar posición y solicitar "autorización SVFR". ATC revisa tráfico IFR, asigna altitud y condiciones. Debes confirmar recepción y cumplir estrictamente.</p>
+        </div>
+      </div>
+
+      <div class="alert warn" style="margin-top:0.75rem;">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>Para el examen:</strong> SVFR no es un "pase libre". Requieres autorización ATC expresa, visibilidad mínima de 1 500 m, y debes mantenerte libre de nubes y con superficie a la vista en todo momento.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91.125 / 91.610 — PRE-VUELO Y COMBUSTIBLE
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-operacion">
+      <div class="section-header">
+        <div class="section-number">125</div>
+        <div class="section-info">
+          <h2 class="green">RAP 91.125 / 91.575 / 91.610 — PREPARACIÓN Y COMBUSTIBLE</h2>
+          <p>Medidas previas al vuelo y requisitos de combustible</p>
+        </div>
+        <div class="section-tag green">91.125 / .610</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-green card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.125</span>
+          <h3>Medidas Previas al Vuelo</h3>
+          <p>Antes de iniciar el vuelo, el PIC debe familiarizarse con toda la información disponible apropiada al vuelo proyectado.</p>
+          <span class="expand-toggle">+ Ver checklist pre-vuelo</span>
+          <div class="expand-body">
+            <ul>
+              <li>Informes y pronósticos meteorológicos actualizados</li>
+              <li>Cálculo de combustible necesario</li>
+              <li>Plan de contingencia si no se puede completar el vuelo proyectado</li>
+              <li>Longitudes de pista y distancias de despegue/aterrizaje requeridas (AFM)</li>
+              <li>Performance de la aeronave según elevación, gradiente de pista, peso bruto, viento y temperatura</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card c-yellow card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.575</span>
+          <h3>Condiciones Meteorológicas</h3>
+          <p>No se iniciará ningún vuelo VFR a menos que se trate de vuelo puramente local en VMC, o los informes + pronósticos indiquen VMC en la ruta a la hora apropiada.</p>
+          <span class="expand-toggle">+ Ver excepciones</span>
+          <div class="expand-body">
+            <ul>
+              <li><strong>Excepción 1:</strong> Vuelo puramente local en condiciones VMC</li>
+              <li><strong>Excepción 2:</strong> Informes + pronósticos combinados indican VMC en ruta a la hora del vuelo</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card c-green card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.610</span>
+          <h3>Combustible — Aviones</h3>
+          <p>Debes llevar suficiente combustible para completar el vuelo más una reserva final.</p>
+          <span class="expand-toggle">+ Ver reservas mínimas</span>
+          <div class="expand-body">
+            <ul>
+              <li><strong style="color:var(--accent2)">VFR diurno:</strong> Combustible al destino + reserva mínima de <strong style="color:var(--accent4)">30 minutos</strong> a altitud normal de crucero</li>
+              <li><strong style="color:var(--accent3)">VFR nocturno:</strong> Combustible al destino + reserva mínima de <strong style="color:var(--accent4)">45 minutos</strong> a altitud normal de crucero</li>
+            </ul>
+            <div class="alert ok">
+              <span class="alert-icon">✅</span>
+              <div>Fácil de recordar: Diurno = 30 min, Nocturno = 45 min. Mayor oscuridad → mayor reserva.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         RAP 91.210 / 91.215 — PLAN DE VUELO
+    ════════════════════════════════════ -->
+    <section class="section-block" id="rap91-plan">
+      <div class="section-header">
+        <div class="section-number">210</div>
+        <div class="section-info">
+          <h2 class="green">RAP 91.210 / 91.215 — PLAN DE VUELO</h2>
+          <p>Cuándo presentar un plan de vuelo y qué debe contener</p>
+        </div>
+        <div class="section-tag green">91.210 / .215</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card c-blue card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.210</span>
+          <h3>¿Cuándo presentar plan de vuelo?</h3>
+          <p>Obligatorio en diversas situaciones. Presentar con anticipación o durante el vuelo según el caso.</p>
+          <span class="expand-toggle">+ Ver cuándo es obligatorio</span>
+          <div class="expand-body">
+            <ul>
+              <li>Vuelos con servicio de control de tránsito aéreo (ATC)</li>
+              <li>Vuelos IFR dentro de espacio aéreo con servicio de asesoramiento</li>
+              <li>Vuelos en áreas designadas para información de vuelo, alerta y SAR</li>
+              <li>Vuelos en rutas designadas para coordinación con militares o estados adyacentes</li>
+              <li>Todo vuelo a través de fronteras internacionales</li>
+            </ul>
+            <div class="alert info">
+              <span class="alert-icon">⏱</span>
+              <div><strong>Timing:</strong> Mínimo 60 min antes de la salida para vuelo controlado. Si se presenta en vuelo: recepción por ATSU al menos 10 min antes de cruzar el punto de entrada al área de control.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card c-green card-expand" onclick="toggleExpand(this)">
+          <span class="card-tag">RAP 91.215</span>
+          <h3>Contenido del Plan de Vuelo</h3>
+          <p>Información que debe incluir un plan de vuelo completo.</p>
+          <span class="expand-toggle">+ Ver ítems requeridos</span>
+          <div class="expand-body">
+            <ul>
+              <li>Identificación de la aeronave</li>
+              <li>Reglas de vuelo y tipo de vuelo</li>
+              <li>Número, tipo de aeronave y categoría de estela</li>
+              <li>Equipo (radios, navegación)</li>
+              <li>Aeródromo de salida</li>
+              <li>EOBT (Estimated Off-Block Time)</li>
+              <li>Velocidades de crucero (TAS o Mach)</li>
+              <li>Niveles de crucero</li>
+              <li>Ruta a seguir</li>
+              <li>Aeródromo de destino y EET (Elapsed Estimated Time)</li>
+              <li>Aeródromo alternativo</li>
+              <li>Autonomía de combustible</li>
+              <li>Total de personas a bordo (POB) incluidos cadáveres</li>
+              <li>Equipo de emergencia y supervivencia</li>
+              <li>Otra información</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert warn" style="margin-top:0.5rem;">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>Cambios al plan:</strong> Para vuelos IFR o VFR controlados, todos los cambios deben notificarse lo antes posible a la ATSU correspondiente. POB incorrecto o autonomía incorrecta en la salida = cambio significativo que debe reportarse.</div>
+      </div>
+
+      <!-- Aplicación normativa final -->
+      <div class="card c-yellow" style="margin-top:1rem;">
+        <span class="card-tag">RESUMEN APLICABILIDAD</span>
+        <h3>¿VFR o IFR? La regla es simple:</h3>
+        <table class="data-table" style="margin-top:0.5rem;">
+          <tr><th>Condición</th><th>Puedes volar</th><th>Obligación</th></tr>
+          <tr><td>VMC</td><td class="td-accent4">VFR o IFR</td><td>Si eliges VFR, solo si hay VMC</td></tr>
+          <tr><td>IMC</td><td class="td-accent3">Solo IFR</td><td>Debes volar IFR obligatoriamente</td></tr>
+          <tr><td>VMC + decide IFR</td><td class="td-accent2">IFR en VMC</td><td>Válido, ATC puede exigirlo en ciertas situaciones</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pie de página -->
+    <div style="margin-top:3rem;padding:1.5rem;border:1px solid var(--border);background:var(--surface);font-size:0.75rem;color:var(--text-dim);font-family:'Space Mono',monospace;">
+      <div style="color:var(--accent);margin-bottom:0.4rem;font-size:0.8rem;">CENTURY FLIGHT ACADEMY — DERECHO AÉREO PPL</div>
+      <div>Basado en: PDF PP-Derecho Aéreo REV-001-01-2026 | DGAC Perú RAP (vigentes) | Convenio de Chicago 1944 | OACI SARPs</div>
+      <div style="margin-top:0.4rem;">Este mapa es referencia de estudio. Siempre consulta la versión oficial vigente de las RAP en cdn.www.gob.pe</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // ── Progress bar
+  const bar = document.getElementById('progressBar');
+  const mainEl = document.getElementById('mainContent');
+  mainEl.addEventListener('scroll', () => {
+    const { scrollTop, scrollHeight, clientHeight } = mainEl;
+    const pct = (scrollTop / (scrollHeight - clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // ── Intersection Observer for fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { root: mainEl, threshold: 0.08 });
+  document.querySelectorAll('.section-block').forEach(s => obs.observe(s));
+
+  // ── Expand/collapse
+  function toggleExpand(el) {
+    el.classList.toggle('open');
+    const tog = el.querySelector('.expand-toggle');
+    if (tog) tog.textContent = el.classList.contains('open') ? '− Colapsar' : tog.textContent.replace('− Colapsar','+ ').trim() || '+ Ver más';
+  }
+
+  // ── Nav active state
+  function activateNav(el) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── Search
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase().trim();
+    if (!q) {
+      document.querySelectorAll('.section-block').forEach(s => s.classList.remove('search-hidden'));
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('search-hidden'));
+      return;
+    }
+    document.querySelectorAll('.section-block').forEach(section => {
+      const text = section.textContent.toLowerCase();
+      if (text.includes(q)) {
+        section.classList.remove('search-hidden');
+        // highlight matching cards
+        section.querySelectorAll('.card').forEach(card => {
+          card.classList.toggle('search-hidden', !card.textContent.toLowerCase().includes(q));
+        });
+      } else {
+        section.classList.add('search-hidden');
+      }
+    });
+  });
+
+  // ── Smooth scroll sections
+  document.querySelectorAll('.nav-item').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = link.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
